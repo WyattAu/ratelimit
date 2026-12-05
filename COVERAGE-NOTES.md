@@ -22,12 +22,21 @@ resolved in-code:
 
 The Redis backend's script-execution paths (`gcra_check`,
 `RateLimitBackend::check`) require a **live Redis server**; no Redis service
-container exists in CI, so those lines are structurally unexecutable under
-host-only coverage measurement. The construction/connection **error** paths are
-covered by `tests/redis_error_paths.rs` (malformed URL, unreachable server).
-To lift the exception, add a Redis service to CI and an integration test
-gated on `REDIS_URL` (skipped when unset), following the standard
-integration-test pattern.
+container exists in the coverage job, so those lines are structurally
+unexecutable under host-only coverage measurement. The construction/connection
+**error** paths are covered by `tests/redis_error_paths.rs` (malformed URL,
+unreachable server). The wire paths are exercised in CI by the `integration`
+job's redis:7 service container (`tests/redis_gcra_live.rs`).
+
+## Known exception: `src/redis_window.rs` fixed-window execution paths
+
+Same rationale as `src/redis.rs`: the `INCR` + `EXPIRE` round-trips in
+`RedisWindowBackend::check_rate_limit` require a live server and are
+structurally unexecutable under host-only coverage. Error paths
+(`connect` with malformed URL / unreachable server) are covered in
+`tests/redis_window_live.rs`; the wire paths run in CI under the
+`integration` job's redis:7 service container. Excluded from the line
+gate via `coverage-ignore-regex` (template ADR-0005).
 
 ## `#[cfg]` note
 

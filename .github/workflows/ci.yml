@@ -13,6 +13,11 @@ jobs:
       loom: false
       wasm: false
       miri: false
+      # Redis wire surfaces (script execution / INCR+EXPIRE round-trips)
+      # need a live server; the coverage job is host-only. The wire paths
+      # are exercised by the `integration` job's redis:7 service instead
+      # (see COVERAGE-NOTES.md exception records).
+      coverage-ignore-regex: "src/redis_window\\.rs"
       # criterion wall-clock benches: human-readable trend, non-gating.
       # The pass/fail gate is the `perf-gate` job below (iai-callgrind,
       # deterministic instruction counts).
@@ -49,6 +54,10 @@ jobs:
       # spins up its own throwaway container (docker preinstalled).
       - name: live GCRA suite (fixture-gated)
         run: cargo test --features redis --test redis_gcra_live -- --ignored --nocapture
+        env:
+          THROTTLE_KIT_REDIS_URL: redis://127.0.0.1:6379/
+      - name: live fixed-window suite (fixture-gated)
+        run: cargo test --features token-bucket-redis --test redis_window_live -- --ignored --nocapture
         env:
           THROTTLE_KIT_REDIS_URL: redis://127.0.0.1:6379/
 

@@ -56,7 +56,7 @@ harness = false
 proptest = "1"
 criterion = { version = "0.5", features = ["html_reports"] }
 tokio = { version = "1", features = ["full"] }
-iai-callgrind = "0.16"
+iai-callgrind = "0.16.2"
 redis = { version = "0.27", features = ["tokio-comp", "connection-manager"] }
 # redis_gcra_live.rs fail-open test: a throwaway container stopped mid-test.
 testcontainers = "0.23"
