@@ -5,6 +5,31 @@ Changelog](https://keepachangelog.com/); versions follow [semver](https://semver
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-05
+
+### Added
+
+- **`token-bucket` feature: `TokenBucketState` + `TokenBucketBackend`.**
+  Continuous-refill token buckets (start full, refill at
+  `max_tokens / window_secs`, `remaining = floor(tokens)` after a
+  consume) ported verbatim from Tachyon's
+  `server/middleware/rate_limit.rs`, which now delegates here instead of
+  hand-rolling the algorithm. `TokenBucketState` has public fields so
+  consumers can embed buckets in their own keyed maps;
+  `TokenBucketBackend` is the `DashMap`-keyed `RateLimitBackend` (map is
+  `Arc`-backed — clones share state, per the 3.0.1 lesson) plus a
+  `sweep(window_secs)` idle cleanup. Default features unchanged.
+- **`token-bucket-redis` feature: `RedisWindowBackend`.** The
+  fixed-window `INCR` + `EXPIRE`-on-first counter Tachyon ran in
+  production (`rate_limit:{key}:{unix-window}` keys, Unix-aligned
+  windows, fail-open on Redis errors), as a `RateLimitBackend`. This is
+  deliberately *not* GCRA-over-Redis — it preserves the fixed-window
+  observable behavior (including the window-boundary double-burst
+  trade-off) so consumers migrating off Tachyon see no header or
+  allowance drift. For continuous semantics use the existing `redis`
+  feature's `RedisBackend`. Live-wire tests in `tests/redis_window_live.rs`
+  (fixture-gated, `--ignored`, like `redis_gcra_live.rs`).
+
 ## [3.0.1] - 2026-11-21
 
 ### Fixed

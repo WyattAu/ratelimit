@@ -17,6 +17,8 @@ backends (in-memory, Redis) and optional
 | `in-memory` | ✅ | `InMemoryBackend`; GCRA state in a `DashMap`, one `u64` TAC per key. |
 | `sliding-window` | - | `SlidingWindowBackend`; alternative sliding-window counting backend. |
 | `redis` | - | `RedisBackend` for distributed, multi-instance rate limiting. |
+| `token-bucket` | - | `TokenBucketState` / `TokenBucketBackend`; continuous-refill token buckets (Tachyon-compatible header semantics, `sweep` cleanup). |
+| `token-bucket-redis` | - | `RedisWindowBackend`; the fixed-window `INCR`+`EXPIRE` counter (Tachyon's production store) as a `RateLimitBackend`. |
 | `sqlite` | - | `SqliteBackend` for durable local limits. |
 | `tower` | - | `RateLimitLayer` with `X-RateLimit-*` headers and `client_ip` identity resolution. |
 | `metrics` | - | Record per-check results via the [`metrics`](https://docs.rs/metrics) facade. |

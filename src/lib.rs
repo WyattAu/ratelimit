@@ -98,6 +98,20 @@ pub use sliding_window::SlidingWindowBackend;
 #[cfg_attr(docsrs, doc(cfg(feature = "redis")))]
 pub use redis::RedisBackend;
 
+#[cfg(feature = "token-bucket")]
+#[cfg_attr(docsrs, doc(cfg(feature = "token-bucket")))]
+mod token_bucket;
+#[cfg(feature = "token-bucket")]
+#[cfg_attr(docsrs, doc(cfg(feature = "token-bucket")))]
+pub use token_bucket::{TokenBucketBackend, TokenBucketState};
+
+#[cfg(feature = "token-bucket-redis")]
+#[cfg_attr(docsrs, doc(cfg(feature = "token-bucket-redis")))]
+mod redis_window;
+#[cfg(feature = "token-bucket-redis")]
+#[cfg_attr(docsrs, doc(cfg(feature = "token-bucket-redis")))]
+pub use redis_window::RedisWindowBackend;
+
 #[cfg(feature = "sqlite")]
 #[cfg_attr(docsrs, doc(cfg(feature = "sqlite")))]
 pub use sqlite::SqliteBackend;
