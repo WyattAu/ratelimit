@@ -83,7 +83,7 @@ impl RedisWindowBackend {
                 .map_err(|e| RateLimitError::BackendError(e.to_string()))?;
         }
 
-        let secs_left = now_secs - window_start + 1;
+        let secs_left = window_secs.saturating_sub(now_secs - window_start);
         let allowed = count <= i64::from(max_requests);
         let remaining = if allowed {
             (max_requests - u32::try_from(count).unwrap_or(0)) as u64
