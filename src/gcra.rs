@@ -364,6 +364,9 @@ mod tests {
     fn from_rate_matches_duration_config() {
         let p = GcraParams::new(500_000, 500_000);
         assert_eq!(p.burst(), 2);
-        assert_eq!(p.emission_us(), Duration::from_millis(500).as_micros() as u64);
+        assert_eq!(
+            p.emission_us(),
+            Duration::from_millis(500).as_micros() as u64
+        );
     }
 }

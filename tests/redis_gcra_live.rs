@@ -71,10 +71,14 @@ async fn sequential_checks_follow_the_expected_allowance_sequence() {
         allowed_seq.push(result.allowed);
         if result.allowed {
             // `remaining` is the GCRA headroom in whole emission intervals,
-            // timing-dependent — but it must never exceed the burst.
+            // clamped to the burst (contract in `backend.rs`). On a slow
+            // runner the spacing between sequential checks can exceed the
+            // emission interval, letting headroom fully recover — so only
+            // the contract bound is asserted here, not a back-to-back
+            // strict `<`.
             assert!(
-                result.remaining < quota.burst as u64,
-                "check {i}: remaining {remaining} must be < burst",
+                result.remaining <= quota.burst as u64,
+                "check {i}: remaining {remaining} must be <= burst",
                 remaining = result.remaining
             );
             assert!(
