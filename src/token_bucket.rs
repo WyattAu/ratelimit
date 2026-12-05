@@ -238,10 +238,7 @@ mod tests {
         backend.sweep(60);
         let info = backend.check_rate_limit("fresh", 10, 60);
         assert!(info.allowed);
-        assert_eq!(
-            info.remaining, 8,
-            "fresh bucket survives a normal sweep"
-        );
+        assert_eq!(info.remaining, 8, "fresh bucket survives a normal sweep");
         // Cutoff would predate the monotonic epoch: must not panic.
         backend.sweep(u64::MAX / 4);
         let info = backend.check_rate_limit("fresh", 10, 60);
