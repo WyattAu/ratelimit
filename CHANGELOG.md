@@ -46,7 +46,6 @@ Changelog](https://keepachangelog.com/); versions follow [semver](https://semver
   same era. Consumers on 3.0.0 with tower-based wiring should treat
   their rate limits as unenforced and upgrade.
 
-
 ## [2.0.0] - 2026-09-26
 
 ### Breaking
@@ -160,6 +159,7 @@ Changelog](https://keepachangelog.com/); versions follow [semver](https://semver
 ## [1.0.0] - 2026-09-05
 
 ### Added
+
 - First stable release; API stabilization of the GCRA rate limiter:
   Axum/Tower layer, `client_ip` identity resolution, and the
   in-memory/SQLite/Redis backends.
@@ -167,6 +167,7 @@ Changelog](https://keepachangelog.com/); versions follow [semver](https://semver
 ## [0.4.1] - 2026-09-05
 
 ### Fixed
+
 - Pinned proptest max_global_rejects in code; assume-throttle abort no longer masquerades as a test failure in CI/release gates
 
 ## [0.4.0] - 2026-09-05
@@ -241,9 +242,11 @@ Changelog](https://keepachangelog.com/); versions follow [semver](https://semver
 ## [1.0.0] - 2026-09-05
 
 ### Added
+
 - API declared stable; semver contract enforced via cargo-semver-checks CI gate
 - ClientIpConfig trusted-proxy identity (0.4.0); production-proven with adversarial property + fuzz suites
 
 ### Fixed
+
 - Proptest global-reject config pinned (CI flake)
 - InMemoryBackend correctly feature-gated
