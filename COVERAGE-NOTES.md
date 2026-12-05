@@ -2,7 +2,7 @@
 
 ## Measurement
 
-```
+```sh
 cargo llvm-cov --summary-only --all-features
 ```
 

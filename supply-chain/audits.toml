@@ -1,4 +1,68 @@
 
 # cargo-vet audits file
 
-[audits]
+[[audits.autocfg]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.5.1"
+notes = "Delta audit 1.5.0 -> 1.5.1: build-script/test/config churn; no changes to unsafe code."
+
+[[audits.backon]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.6.0"
+notes = "Full inspect of 1.6.0 (retry combinator pulled in by redis 0.27). Unsafe limited to 5 sites of canonical Future::poll pin plumbing (Pin::new_unchecked / get_unchecked_mut inside poll), matching the std pin-projection pattern."
+
+[[audits.either]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.18.0"
+notes = "Delta audit 1.16.0 -> 1.18.0: no changes to unsafe code; API additions reviewed."
+
+[[audits.fastrand]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "2.5.0"
+notes = "Delta audit 2.3.0 -> 2.5.0: no changes to unsafe code; global-rng and bench updates reviewed."
+
+[[audits.iai-callgrind]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-run"
+version = "0.16.2"
+notes = "Delta audit 0.16.1 -> 0.16.2 (bench-only dep): mostly removals; no unsafe changes."
+
+[[audits.iai-callgrind-runner]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-run"
+version = "0.16.2"
+notes = "Delta audit 0.16.1 -> 0.16.2 (bench-only dep): protocol tweaks matching iai-callgrind 0.16.2; no unsafe changes."
+
+[[audits.itertools]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.13.0"
+notes = "Full inspect of 0.13.0. Unsafe confined to src/either_or_both.rs: 4 sites using unreachable_unchecked behind exhaustive-match guards on the EitherOrBoth enum."
+
+[[audits.num-bigint]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.4.8"
+notes = "Delta audit 0.4.5 -> 0.4.8: no changes to unsafe code; arithmetic and serde surface reviewed."
+
+[[audits.num-integer]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.1.47"
+notes = "Delta audit 0.1.46 -> 0.1.47: no changes to unsafe code."
+
+[[audits.redis]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.27.6"
+notes = "Delta audit 0.25.5 -> 0.27.6: zero new unsafe lines in the delta; additions are new commands/cluster API surface. tokio-comp + connection-manager usage unchanged for this crate."
+
+[[audits.throttle-kit]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "3.1.0"
+notes = "First-party crate (this repo). 3.1.0 adds the token-bucket backends ported from Tachyon's rate-limit middleware; reviewed as the original in-tree implementation upstream."

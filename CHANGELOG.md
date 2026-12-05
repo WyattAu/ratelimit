@@ -17,13 +17,13 @@ Changelog](https://keepachangelog.com/); versions follow [semver](https://semver
   hand-rolling the algorithm. `TokenBucketState` has public fields so
   consumers can embed buckets in their own keyed maps;
   `TokenBucketBackend` is the `DashMap`-keyed `RateLimitBackend` (map is
-  `Arc`-backed — clones share state, per the 3.0.1 lesson) plus a
+  `Arc`-backed; clones share state, per the 3.0.1 lesson) plus a
   `sweep(window_secs)` idle cleanup. Default features unchanged.
 - **`token-bucket-redis` feature: `RedisWindowBackend`.** The
   fixed-window `INCR` + `EXPIRE`-on-first counter Tachyon ran in
   production (`rate_limit:{key}:{unix-window}` keys, Unix-aligned
   windows, fail-open on Redis errors), as a `RateLimitBackend`. This is
-  deliberately *not* GCRA-over-Redis — it preserves the fixed-window
+  deliberately *not* GCRA-over-Redis: it preserves the fixed-window
   observable behavior (including the window-boundary double-burst
   trade-off) so consumers migrating off Tachyon see no header or
   allowance drift. For continuous semantics use the existing `redis`
@@ -39,7 +39,7 @@ Changelog](https://keepachangelog.com/); versions follow [semver](https://semver
   a bare `DashMap`; tower frameworks clone limiters per request (axum
   clones tower services into each call) and `DashMap` clone deep-copies,
   so every request ran against a fresh empty window and the limiter
-  silently never enforced. Both maps are now `Arc`-backed — clones share
+  silently never enforced. Both maps are now `Arc`-backed; clones share
   state (the sweep guard was already `Arc`). Found by a live security
   audit of a consumer (Janus/ecom-engine) whose hand-rolled limiter
   carried the identical bug; this crate inherited the pattern from the
@@ -238,15 +238,3 @@ Changelog](https://keepachangelog.com/); versions follow [semver](https://semver
   for distributed deployments.
 - Tower `Layer` with `X-RateLimit-*` response headers.
 - Configurable burst / token-bucket capacity and presets.
-
-## [1.0.0] - 2026-09-05
-
-### Added
-
-- API declared stable; semver contract enforced via cargo-semver-checks CI gate
-- ClientIpConfig trusted-proxy identity (0.4.0); production-proven with adversarial property + fuzz suites
-
-### Fixed
-
-- Proptest global-reject config pinned (CI flake)
-- InMemoryBackend correctly feature-gated

@@ -1,4 +1,5 @@
 # ratelimit
+
 [![Estate integration](https://github.com/WyattAu/estate-integration/actions/workflows/ci.yml/badge.svg)](https://github.com/WyattAu/estate-integration/actions/workflows/ci.yml)
 
 Rate limiting for Rust; **GCRA** (Generic Cell Rate Algorithm) with pluggable
@@ -38,7 +39,7 @@ The Generic Cell Rate Algorithm treats each key as a leaky bucket. A request
 is allowed if the bucket has capacity; otherwise it is rejected. Tokens are
 replenished at a constant rate derived from the desired RPS/RPM.
 
-```
+```text
 allowed if:  ema ≤ limit
 where ema(t) = max(0, ema(t-1) - (t - t_last)) + 1
 ```
