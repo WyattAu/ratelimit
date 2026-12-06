@@ -1,0 +1,14 @@
+# ratelimit
+
+> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [throttle-kit](https://docs.rs/throttle-kit): v?, 
+
+## Docs
+
+- [ratelimit site](https://ratelimit.wyattau.com/)
+- [Source](https://github.com/WyattAu/ratelimit)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
