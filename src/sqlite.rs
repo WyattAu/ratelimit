@@ -63,8 +63,11 @@ impl RateLimitBackend for SqliteBackend {
             .unwrap_or_default()
             .as_millis() as u64;
 
-        // Read existing entry
-        let existing: Option<(u64, u32)> = conn
+        // Read existing entry. rusqlite 0.41 binds SQLite INTEGER as i64 only
+        // (u64 ToSql/FromSql removed); convert at the boundary — millisecond
+        // timestamps and token counts always fit, and a corrupt row falls
+        // back to the fresh-entry default exactly as a failed read did before.
+        let existing: Option<(i64, i32)> = conn
             .query_row(
                 "SELECT last_emission_ms, remaining FROM rate_limits WHERE key = ?1",
                 params![key],
@@ -72,7 +75,14 @@ impl RateLimitBackend for SqliteBackend {
             )
             .ok();
 
-        let (last_ms, remaining) = existing.unwrap_or((now, burst));
+        let (last_ms, remaining) = existing
+            .map(|(ms, rem)| {
+                (
+                    u64::try_from(ms).unwrap_or(now),
+                    u32::try_from(rem).unwrap_or(0),
+                )
+            })
+            .unwrap_or((now, burst));
 
         // GCRA: tokens replenished since last check
         let elapsed = now.saturating_sub(last_ms);
@@ -95,7 +105,11 @@ impl RateLimitBackend for SqliteBackend {
 
         let _ = conn.execute(
             "INSERT OR REPLACE INTO rate_limits (key, last_emission_ms, remaining) VALUES (?1, ?2, ?3)",
-            params![key, new_last_ms, final_remaining],
+            params![
+                key,
+                i64::try_from(new_last_ms).unwrap_or(i64::MAX),
+                i32::try_from(final_remaining).unwrap_or(i32::MAX),
+            ],
         );
 
         let reset_at = if allowed {
