@@ -1,10 +1,10 @@
 # ratelimit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Rate limiting for Rust: GCRA (Generic Cell Rate Algorithm) with pluggable. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [throttle-kit](https://docs.rs/throttle-kit): v?, 
+- [throttle-kit](https://docs.rs/throttle-kit): v3.1.1, Rate limiting for Rust: GCRA (Generic Cell Rate Algorithm) with pluggable
 
 ## Docs
 
