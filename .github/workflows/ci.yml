@@ -4,9 +4,12 @@ on:
     branches: [main, master]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   quality:
-    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@main
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@kit-v1
     with:
       tier: a
       all-features: true
@@ -36,6 +39,7 @@ jobs:
   integration:
     name: Integration (live redis GCRA)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     services:
       redis:
         image: redis:7
@@ -63,6 +67,7 @@ jobs:
 
   perf-gate:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
